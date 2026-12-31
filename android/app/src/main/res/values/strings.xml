@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ТрекСтудия</string>
+    <string name="title_activity_main">ТрекСтудия</string>
+    <string name="package_name">ru.trekstudio.app</string>
+    <string name="custom_url_scheme">ru.trekstudio.app</string>
+</resources>

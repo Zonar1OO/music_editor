@@ -38,6 +38,33 @@ python3 -m http.server 8000
 
 Откройте `http://localhost:8000` в браузере. Для работы IndexedDB и загрузки файлов используйте HTTP, а не `file://`.
 
+## Сборка Android APK
+
+Приложение упаковано в Android-проект [Capacitor](https://capacitorjs.com/) (`android/`), веб-файлы копируются в `www/` скриптом `scripts/copy-web.mjs`.
+
+### На GitHub (автоматически)
+
+Workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) запускается при push в любую ветку, при pull request и вручную через **Actions → Build Android APK → Run workflow**:
+
+1. Устанавливает JDK 21, Android SDK 36 и Node.js 22.
+2. Выполняет `npm ci`, `npm run cap:sync` и `./gradlew assembleDebug`.
+3. Публикует готовый `TrekStudio.apk` в артефакте запуска (`TrekStudio-APK`).
+
+При push тега вида `v1.0.0` APK также прикрепляется к GitHub Release.
+
+### Локально
+
+Нужны JDK 21 и Android SDK (platform 36, build-tools 36.0.0):
+
+```bash
+npm ci
+npm run apk:debug
+```
+
+APK появится по пути `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+В APK экспорт MP3 и библиотеки JSON работает через системное меню «Поделиться» (плагины `@capacitor/filesystem` и `@capacitor/share`), так как Android WebView не поддерживает Web Share API для файлов.
+
 ## Файлы
 
 - `index.html` — разметка приложения
@@ -46,3 +73,6 @@ python3 -m http.server 8000
 - `artwork.js` — генератор и кадрирование обложек
 - `id3.js` — запись ID3v2.3-тегов в MP3
 - `storage.js` — IndexedDB и демонстрационные песни
+- `share.js` — экспорт через «Поделиться» / скачивание, включая нативный мост Capacitor в APK
+- `capacitor.config.json`, `android/`, `package.json`, `scripts/copy-web.mjs` — конфигурация и Android-проект для сборки APK
+- `.github/workflows/build-apk.yml` — GitHub Actions для сборки APK

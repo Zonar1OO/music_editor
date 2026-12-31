@@ -1,0 +1,8 @@
+{
+  "appId": "ru.trekstudio.app",
+  "appName": "ТрекСтудия",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
